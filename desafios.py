@@ -9,12 +9,11 @@ tarefas = []
 
 # Desafio 01: Adicionar uma nova tarefa
 def adicionar_tarefa(titulo):
-    """
-    Adiciona uma nova tarefa à lista.
-    Dica: use append() para inserir o título na lista 'tarefas'.
-    """
-    # TODO: implemente aqui lógica de adicionar tarefa
-    pass
+    if not isinstance(titulo, str) or titulo.strip() == "":
+        print("Título inválido. Informe um texto não vazio.")
+        return
+    tarefas.append(titulo.strip())
+    print(f"Tarefa adicionada: '{titulo.strip()}'")
 
 
 # Desafio 02: Listar todas as tarefas
@@ -23,8 +22,11 @@ def listar_tarefas():
     Exibe todas as tarefas da lista numeradas.
     Dica: use um for com enumerate() para mostrar o índice e o nome.
     """
-    # TODO: implementar lógica de listagem
-    pass
+    if not tarefas:
+        print("Nenhuma tarefa cadastrada.")
+        return
+    for i, t in enumerate(tarefas, start=1):
+        print(f"{i} - {t}")
 
 
 # Desafio 03: Marcar uma tarefa como concluída
@@ -34,8 +36,20 @@ def concluir_tarefa(indice):
     Dica: você pode alterar o texto da tarefa adicionando um 'ok' no início.
     Exemplo: 'Estudar Git' → 'Estudar Git - ok'
     """
-    # TODO: implementar lógica de conclusão de tarefa
-    pass
+    # trata índice 1-based
+    try:
+        idx = int(indice) - 1
+    except (TypeError, ValueError):
+        print("Índice inválido. Informe um número.")
+        return
+    if idx < 0 or idx >= len(tarefas):
+        print("Índice fora do intervalo.")
+        return
+    if tarefas[idx].endswith(" - ok"):
+        print(f"Tarefa já concluída: {tarefas[idx]}")
+        return
+    tarefas[idx] = f"{tarefas[idx]} - ok"
+    print(f"Tarefa {idx+1} marcada como concluída.")
 
 
 # Desafio 04: Remover uma tarefa
@@ -44,8 +58,16 @@ def remover_tarefa(indice):
     Remove uma tarefa pelo índice.
     Dica: use pop() para remover da lista.
     """
-    # TODO: implementar lógica de remoção
-    pass
+    try:
+        idx = int(indice) - 1
+    except (TypeError, ValueError):
+        print("Índice inválido. Informe um número.")
+        return
+    if idx < 0 or idx >= len(tarefas):
+        print("Índice fora do intervalo.")
+        return
+    removed = tarefas.pop(idx)
+    print(f"Removida tarefa: {removed}")
 
 
 # Desafio 05: Buscar tarefa pelo nome
@@ -54,8 +76,21 @@ def buscar_tarefa(nome):
     Busca uma tarefa pelo nome e retorna se ela existe ou não.
     Dica: use um loop para percorrer a lista e comparar strings.
     """
-    # TODO: implementar lógica de busca
-    pass
+    if not isinstance(nome, str) or nome.strip() == "":
+        print("Nome inválido para busca.")
+        return False
+    termo = nome.strip().lower()
+    encontrados = []
+    for i, t in enumerate(tarefas, start=1):
+        if termo in t.lower():
+            encontrados.append((i, t))
+    if not encontrados:
+        print(f"Nenhuma tarefa encontrada contendo: '{nome}'")
+        return False
+    print("Tarefas encontradas:")
+    for i, t in encontrados:
+        print(f"{i} - {t}")
+    return True
 
 
 # Desafio 06: Menu interativo (opcional)
@@ -65,7 +100,7 @@ def menu():
     Dica: use um while True e input() para ler opções do usuário.
     """
     while True:
-        print("\n--- MENU TO-DO ---")
+        print("\n--- MENU ---")
         print("1 - Adicionar tarefa")
         print("2 - Listar tarefas")
         print("3 - Concluir tarefa")
@@ -102,4 +137,4 @@ def menu():
 # 2️ Faça commit das alterações, para cada commit crie uma tag.
 # 3️ Crie a tag final: tag: desafios-completos-v1.0
 
-# menu()  # Descomente para testar
+menu()  # Descomente para testar
